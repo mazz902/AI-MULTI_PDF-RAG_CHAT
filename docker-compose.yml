@@ -1,0 +1,13 @@
+services:
+  ai-chat-app:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    environment:
+      # إخبار التطبيق بمكان Ollama على جهازك المضيف
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: always
